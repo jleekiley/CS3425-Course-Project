@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file=.env app.js",
-    "dev": "node --env-file=.env --watch app.js"
+    "dev": "node --env-file=.env --watch app.js",
+    "lint": "eslint .",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "ejs": "^7.0.2",
@@ -13,5 +15,15 @@
     "http-errors": "^2.0.1",
     "morgan": "^1.12.1",
     "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-ejs": "^1.0.4"
   }
 }
