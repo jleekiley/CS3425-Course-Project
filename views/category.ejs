@@ -5,7 +5,13 @@
   <% products.forEach(function(p){ %>
     <li>
       <%=p.name%> - $<%=p.price%>
-      <%if(p.stock_quantity > 0) { %>(in stock) <% } else { %>(out of stock)<%}%>
+      <%if(p.stock_quantity > 0) { %>(in stock)
+        <form action="/cart/add" method="POST">
+          <input type="hidden" id="p_id" value="<%=p.id%>">
+          <input type="number" id="quantity" name="quantity">
+          <button type="submit">add to cart</button>
+        </form>
+      <% } else { %>(out of stock)<%}%>
     </li>
   <%});%>
 </ul>
