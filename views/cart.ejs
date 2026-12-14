@@ -1,8 +1,8 @@
-<%- include('partials/header', { title: Cart }); -%>
+<%- include('partials/header', { title: title }); -%>
 <h1>Cart</h1>
 <ul>
   <% items.forEach(function(i) { %>
-    <li><%= i.name %> <%= i.quantity %></li>
+    <li><%= i.name %> - <%= i.quantity %></li>
   <% }); %>
 </ul>
 
