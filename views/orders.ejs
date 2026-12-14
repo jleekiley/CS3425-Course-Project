@@ -1,0 +1,33 @@
+<h1>My Orders</h1>
+<% if (orders.length === 0) { %>
+<p>No orders yet. <a href="/">Start shopping</a></p>
+<% } else { %>
+<% orders.forEach(function (o) { %>
+<details>
+  <summary>
+    Order #<%= o.o_id %>
+    —
+    <%= o.date %>
+    —
+    <%= o.status %>
+    — $<%= o.total %>
+  </summary>
+  <table border="1">
+    <tr>
+      <th>Product</th>
+      <th>Qty</th>
+      <th>Price</th>
+      <th>Line total</th>
+    </tr>
+    <% o.items.forEach(function (i) { %>
+    <tr>
+      <td><%= i.name %></td>
+      <td><%= i.quantity %></td>
+      <td>$<%= i.price %></td>
+      <td>$<%= i.line_total %></td>
+    </tr>
+    <% }); %>
+  </table>
+</details>
+<% }); %>
+<% } %>

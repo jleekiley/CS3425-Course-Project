@@ -5,11 +5,23 @@ export async function getOrders(req, res, next) {
   try {
     const [orders] = await db.execute(
       `SELECT o_id, date, status, total
-      FROM order_info
-      WHERE c_id = ?
-      ORDER BY o_id DESC`,
+       FROM order_info
+       WHERE c_id = ?
+       ORDER BY o_id DESC`,
       [req.session.user.id]
     );
+    const [items] = await db.execute(
+      `SELECT oi.o_id, p.name, oi.quantity, oi.price,
+              (oi.quantity * oi.price) AS line_total
+       FROM order_items oi
+       JOIN product p ON p.id = oi.p_id
+       WHERE oi.o_id IN (SELECT o_id FROM order_info WHERE c_id = ?)
+       ORDER BY p.name`,
+      [req.session.user.id]
+    );
+    orders.forEach((o) => {
+      o.items = items.filter((it) => it.o_id === o.o_id);
+    });
     res.render('orders', {
       title: 'My Orders',
       user: req.session.user,
@@ -40,11 +52,10 @@ export async function getOrderDetail(req, res, next) {
        ORDER BY p.name`,
       [req.params.id]
     );
-    res.render('order-detail', {
+    res.render('orders', {
       title: `Order #${rows[0].o_id}`,
       user: req.session.user,
-      order: rows[0],
-      items,
+      orders: [{ ...rows[0], items }],
     });
   } catch (err) {
     next(err);
