@@ -1,21 +1,6 @@
 import db from './db.js';
 import { sha256 } from './middleware.js';
 
-// database connection example
-export async function getDatabaseTest(req, res, next) {
-  try {
-    const [rows] = await db.execute(
-      'SELECT * FROM university.users WHERE id = ?',
-      [4]
-    );
-
-    console.log(rows);
-    res.send(`Username: ${rows[0].username}`);
-  } catch (error) {
-    next(error);
-  }
-}
-
 // login and session use
 export async function postLogin(req, res, next) {
   const { username, password } = req.body;
@@ -111,12 +96,4 @@ export function postLogout(req, res, next) {
     res.clearCookie('connect.sid');
     res.redirect('/login');
   });
-}
-
-// parameter route example
-export function getParameter(req, res) {
-  const parameter = req.params.id;
-
-  console.log(`Your parameter id is: ${parameter}`);
-  res.json({ message: 'Hello there!', parameter });
 }
