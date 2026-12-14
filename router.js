@@ -1,28 +1,29 @@
 import express from 'express';
-import * as controller from './controller.js';
+import * as auth from './controllers/auth.js';
+import * as browsing from './controllers/browsing.js';
 import { requireCustomer, requireEmployee } from './middleware.js';
 
 const router = express.Router();
 
-router.get('/', controller.getIndex);
-router.get('/category/:id', controller.getCategory);
+router.get('/', browsing.getIndex);
+router.get('/category/:id', browsing.getCategory);
 
 // login and session use examples
 router.get('/login', (req, res) => {
   res.render('login', { title: 'Login' });
 });
-router.post('/login', controller.postLogin);
-router.post('/logout', controller.postLogout);
+router.post('/login', auth.postLogin);
+router.post('/logout', auth.postLogout);
 
 router.get('/register', (req, res) =>
   res.render('register', { title: 'Register' })
 );
-router.post('/register', controller.postRegister);
-router.post('/change-password', requireCustomer, controller.postChangePassword);
+router.post('/register', auth.postRegister);
+router.post('/change-password', requireCustomer, auth.postChangePassword);
 router.post(
   '/emp/change-password',
   requireEmployee,
-  controller.postEmpChangePassword
+  auth.postEmpChangePassword
 );
 
 export default router;
