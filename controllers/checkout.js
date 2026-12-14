@@ -16,7 +16,7 @@ export async function postCheckout(req, res, next) {
     return res
       .status(409)
       .send(
-        `Out of stock: product ${row.oss_product}. Your cart was not changed.`
+        `Out of stock: product ${row.oos_product}. Your cart was not changed.`
       );
   } catch (err) {
     if (err.errno === 1644 || err.sqlState === '45000') {
