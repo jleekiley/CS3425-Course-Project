@@ -23,6 +23,9 @@ router.get('/orders', requireCustomer, orders.getOrders);
 router.get('/orders/:id', requireCustomer, orders.getOrderDetail);
 
 router.get('/emp', requireEmployee, employee.getEmpHome);
+router.get('/emp/change-password', requireEmployee, (req, res) => {
+  res.render('emp-reset', { title: 'Set New Password' });
+});
 router.post('/emp/update', requireEmployee, employee.postEmpUpdate);
 
 // login and session use examples

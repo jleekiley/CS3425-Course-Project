@@ -1,31 +1,74 @@
 <%- include('partials/header', { title: title }); -%>
 
 <h1>Products</h1>
+<% if (flashOk) { %>
+  <p class="msg ok"><%= flashOk %></p>
+<% } %>
+
 <table>
   <tr>
     <th>ID</th>
     <th>Product</th>
     <th>Category</th>
-    <th>Price</th>
-    <th>Stock</th>
-    <th>Threshold</th>
     <th>Status</th>
-    <th></th>
+    <th>Current</th>
+    <th>Update</th>
+    <th>History</th>
   </tr>
-  <% products.forEach(function(p) { %>
-  <tr>
+  <% products.forEach(function (p) { %>
+  <tr<% if (selected && selected.id === p.id) { %> class="selected"<% } %>>
     <td><%= p.id %></td>
     <td><%= p.name %></td>
     <td><%= p.category_name %></td>
-    <td>$<%= p.price %></td>
-    <td><%= p.stock_quantity %></td>
-    <td><%= p.stock_threshold %></td>
-    <td><% if(!p.is_discontinued){ %>active<% } else { %>discontinued<% } %></td>
-    <td><a href="">History</a></td>
+    <td><%= p.is_discontinued ? 'discontinued' : 'active' %></td>
+    <td class="num">$<%= p.price %> (<%= p.stock_quantity %>)</td>
+    <td>
+      <form class="inline" action="/emp/update" method="POST">
+        <input type="hidden" name="p_id" value="<%= p.id %>">
+        <label>Stock <input type="number" name="stock_quantity" min="0" value="<%= p.stock_quantity %>"></label>
+        <label>Price $ <input type="number" name="price" min="0" step="0.01" value="<%= p.price %>"></label>
+        <button type="submit">Save</button>
+      </form>
+    </td>
+    <td><a href="/emp?p_id=<%= p.id %>">History</a></td>
   </tr>
   <% }); %>
 </table>
 
-<h1>History</h1>
+<% if (selected) { %>
+  <h2>History for <%= selected.name %></h2>
+  <% if (history.length === 0) { %>
+    <p class="hint">No history recorded yet.</p>
+  <% } else { %>
+  <table>
+    <tr>
+      <th>#</th>
+      <th>Date</th>
+      <th>By</th>
+      <th>Stock change</th>
+      <th>Price change</th>
+    </tr>
+    <% history.forEach(function (h) { %>
+    <tr>
+      <td><%= h.id %></td>
+      <td><%= h.date %></td>
+      <td><%= h.username ? 'employee ' + h.username : h.c_id ? 'customer #' + h.c_id : 'system' %></td>
+      <td class="num">
+        <% if (h.old_stock != null && h.new_stock != null) { %>
+          <%= h.old_stock %> &rarr; <%= h.new_stock %>
+          <% if (h.new_stock !== h.old_stock) { %>(<%= h.new_stock > h.old_stock ? '+' : '' %><%= h.new_stock - h.old_stock %>)<% } %>
+        <% } else { %>-<% } %>
+      </td>
+      <td class="num">
+        <% if (h.old_price != null && h.new_price != null) { %>
+          $<%= h.old_price %> &rarr; $<%= h.new_price %>
+          <% if (Number(h.old_price) > 0) { %>(<%= (((h.new_price - h.old_price) / h.old_price) * 100).toFixed(1) %>%)<% } %>
+        <% } else { %>-<% } %>
+      </td>
+    </tr>
+    <% }); %>
+  </table>
+  <% } %>
+<% } %>
 
 <%- include('partials/footer'); -%>

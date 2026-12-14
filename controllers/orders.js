@@ -11,7 +11,7 @@ export async function getOrders(req, res, next) {
       [req.session.user.id]
     );
     const [items] = await db.execute(
-      `SELECT oi.o_id, p.name, oi.quantity, oi.price,
+      `SELECT oi.o_id, oi.p_id, p.name, oi.quantity, oi.price,
               (oi.quantity * oi.price) AS line_total
        FROM order_items oi
        JOIN product p ON p.id = oi.p_id
