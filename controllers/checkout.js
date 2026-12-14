@@ -13,14 +13,13 @@ export async function postCheckout(req, res, next) {
     if (row.order_id != null) {
       return res.redirect(`/orders/${row.order_id}`);
     }
-    return res
-      .status(409)
-      .send(
-        `Out of stock: product ${row.oos_product}. Your cart was not changed.`
-      );
+    // out-of-stock: show the error on the cart page instead of a raw error page
+    req.session.flashError = `Out of stock: product ${row.oos_product}. Your cart was not changed.`;
+    return res.redirect('/cart');
   } catch (err) {
     if (err.errno === 1644 || err.sqlState === '45000') {
-      return res.status(400).send('Your cart is empty');
+      req.session.flashError = 'Your cart is empty.';
+      return res.redirect('/cart');
     }
     next(err);
   }

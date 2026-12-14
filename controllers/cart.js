@@ -13,11 +13,15 @@ export async function getCart(req, res, next) {
       [req.session.user.id]
     );
     const total = items.reduce((sum, i) => sum + Number(i.line_total), 0);
+    // consume one-shot flash message (e.g. checkout error), if any
+    const flashError = req.session.flashError || null;
+    delete req.session.flashError;
     res.render('cart', {
       title: 'Cart',
       user: req.session.user,
       items,
       total: total.toFixed(2),
+      flashError,
     });
   } catch (err) {
     next(err);

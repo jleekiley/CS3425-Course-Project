@@ -1,18 +1,19 @@
+<%- include('partials/header', { title: title }); -%>
 <h1>My Orders</h1>
 <% if (orders.length === 0) { %>
-<p>No orders yet. <a href="/">Start shopping</a></p>
+<p class="hint">No orders yet. <a href="/">Start shopping</a></p>
 <% } else { %>
 <% orders.forEach(function (o) { %>
-<details>
+<details class="order" <% if (orders.length === 1) { %>open<% } %>>
   <summary>
     Order #<%= o.o_id %>
-    —
+    -
     <%= o.date %>
-    —
+    -
     <%= o.status %>
-    — $<%= o.total %>
+    - $<%= o.total %>
   </summary>
-  <table border="1">
+  <table>
     <tr>
       <th>Product</th>
       <th>Qty</th>
@@ -31,3 +32,4 @@
 </details>
 <% }); %>
 <% } %>
+<%- include('partials/footer'); -%>

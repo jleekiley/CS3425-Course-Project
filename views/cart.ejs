@@ -1,24 +1,31 @@
 <%- include('partials/header', { title: title }); -%>
 <h1>Cart</h1>
-<ul>
-  <% items.forEach(function(i) { %>
-    <li>
-      <%= i.name %> - x<%= i.quantity %> - $<%= (i.price * i.quantity).toFixed(2) %>
-      <form action="/cart/update" method="POST">
-        <input type="hidden" name="p_id" value="<%=i.p_id%>">
-        <input type="number" id="quantity" name="quantity">
-        <button type="submit">adjust quantity</button>
-        <form action="/cart/remove" method="POST">
-          <button type="submit">remove</button>
+<% if (flashError) { %>
+  <p class="msg error"><%= flashError %></p>
+<% } %>
+<% if (items.length === 0) { %>
+  <p class="hint">Your cart is empty. <a href="/">Start shopping</a></p>
+<% } else { %>
+  <ul>
+    <% items.forEach(function(i) { %>
+      <li>
+        <%= i.name %> - x<%= i.quantity %> - $<%= (i.price * i.quantity).toFixed(2) %>
+        <form class="inline" action="/cart/update" method="POST">
+          <input type="hidden" name="p_id" value="<%=i.p_id%>">
+          <input type="number" name="quantity" min="1" value="<%= i.quantity %>" required>
+          <button class="small" type="submit">adjust quantity</button>
         </form>
-      </form>
-    </li>
-  <% }); %>
-</ul>
-<p>total: $<%= total %></p>
-
-<form action="/checkout" method="POST">
-  <button type="submit">Check Out</button>
-  <a href="/">Continue shopping</a>
-</form>
+        <form class="inline" action="/cart/remove" method="POST">
+          <input type="hidden" name="p_id" value="<%=i.p_id%>">
+          <button class="small secondary" type="submit">remove</button>
+        </form>
+      </li>
+    <% }); %>
+  </ul>
+  <p><strong>Total: $<%= total %></strong></p>
+  <form class="inline" action="/checkout" method="POST">
+    <button type="submit">Check Out</button>
+    <a class="button secondary" href="/">Continue shopping</a>
+  </form>
+<% } %>
 <%- include('partials/footer'); -%>

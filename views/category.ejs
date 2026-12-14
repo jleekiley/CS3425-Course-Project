@@ -1,18 +1,32 @@
 <%- include('partials/header', { title: title }); -%>
 <h1><%= category.name%></h1>
 <p><a href="/">All categories</a></p>
-<ul>
+<table>
+  <tr>
+    <th>Product</th>
+    <th>Description</th>
+    <th>Price</th>
+    <th>In stock</th>
+    <th></th>
+  </tr>
   <% products.forEach(function(p){ %>
-    <li>
-      <%=p.name%> - $<%=p.price%>
-      <%if(p.stock_quantity > 0) { %>(<%= p.stock_quantity %>  in stock)
-        <form action="/cart/add" method="POST">
-          <input type="hidden" name="p_id" value="<%=p.id%>">
-          <input type="number" id="quantity" name="quantity">
-          <button type="submit">add to cart</button>
-        </form>
-      <% } else { %>(out of stock)<%}%>
-    </li>
-  <%});%>
-</ul>
+    <tr>
+      <td><%= p.name %></td>
+      <td><%= p.description %></td>
+      <td class="num">$<%= Number(p.price).toFixed(2) %></td>
+      <td class="num"><%= p.stock_quantity %></td>
+      <td>
+        <% if (p.stock_quantity > 0) { %>
+          <form class="inline" action="/cart/add" method="POST">
+            <input type="hidden" name="p_id" value="<%= p.id %>">
+            <input type="number" name="quantity" min="1" value="1" required>
+            <button class="small" type="submit">Add to cart</button>
+          </form>
+        <% } else { %>
+          <span class="warn">out of stock</span>
+        <% } %>
+      </td>
+    </tr>
+  <% }); %>
+</table>
 <%- include('partials/footer'); -%>
