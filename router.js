@@ -4,9 +4,8 @@ import { requireCustomer, requireEmployee } from './middleware.js';
 
 const router = express.Router();
 
-router.get('/', (req, res) => {
-  res.render('index', { title: 'CS3425 Course Project' });
-});
+router.get('/', controller.getIndex);
+router.get('/category/:id', controller.getCategory);
 
 // login and session use examples
 router.get('/login', (req, res) => {
