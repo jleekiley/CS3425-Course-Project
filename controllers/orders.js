@@ -22,10 +22,13 @@ export async function getOrders(req, res, next) {
     orders.forEach((o) => {
       o.items = items.filter((it) => it.o_id === o.o_id);
     });
+    const flashOk = req.session.flashOk || null;
+    delete req.session.flashOk;
     res.render('orders', {
       title: 'My Orders',
       user: req.session.user,
       orders,
+      flashOk,
     });
   } catch (err) {
     next(err);
@@ -52,10 +55,13 @@ export async function getOrderDetail(req, res, next) {
        ORDER BY p.name`,
       [req.params.id]
     );
+    const flashOk = req.session.flashOk || null;
+    delete req.session.flashOk;
     res.render('orders', {
       title: `Order #${rows[0].o_id}`,
       user: req.session.user,
       orders: [{ ...rows[0], items }],
+      flashOk,
     });
   } catch (err) {
     next(err);

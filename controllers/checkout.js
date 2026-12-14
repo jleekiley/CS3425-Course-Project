@@ -11,10 +11,16 @@ export async function postCheckout(req, res, next) {
     const row = results[results.length - 1][0];
 
     if (row.order_id != null) {
+      req.session.flashOk = `Thank you! Your order number is ${row.order_id}.`;
       return res.redirect(`/orders/${row.order_id}`);
     }
-    // out-of-stock: show the error on the cart page instead of a raw error page
-    req.session.flashError = `Out of stock: product ${row.oos_product}. Your cart was not changed.`;
+    const [prows] = await db.execute(
+      'SELECT name, stock_quantity FROM product WHERE id = ?',
+      [row.oos_product]
+    );
+    req.session.flashError = prows[0]
+      ? `Not enough stock for ${prows[0].name}: only ${prows[0].stock_quantity} left. Please update or remove this item. Nothing was charged and no order was created.`
+      : `Out of stock: product ${row.oos_product}. Your cart was not changed.`;
     return res.redirect('/cart');
   } catch (err) {
     if (err.errno === 1644 || err.sqlState === '45000') {

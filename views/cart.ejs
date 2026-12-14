@@ -1,7 +1,10 @@
 <%- include('partials/header', { title: title }); -%>
 <h1>Cart</h1>
-<% if (flashError) { %>
+<% if (typeof flashError !== 'undefined' && flashError) { %>
   <p class="msg error"><%= flashError %></p>
+<% } %>
+<% if (typeof flashOk !== 'undefined' && flashOk) { %>
+  <p class="msg ok"><%= flashOk %></p>
 <% } %>
 <% if (items.length === 0) { %>
   <p class="hint">Your cart is empty. <a href="/">Start shopping</a></p>

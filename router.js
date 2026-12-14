@@ -27,7 +27,9 @@ router.post('/emp/update', requireEmployee, employee.postEmpUpdate);
 
 // login and session use examples
 router.get('/login', (req, res) => {
-  res.render('login', { title: 'Login' });
+  const ok = req.session.flashOk || null;
+  delete req.session.flashOk;
+  res.render('login', { title: 'Login', ok });
 });
 router.post('/login', auth.postLogin);
 router.post('/logout', auth.postLogout);
@@ -36,6 +38,15 @@ router.get('/register', (req, res) =>
   res.render('register', { title: 'Register' })
 );
 router.post('/register', auth.postRegister);
+router.get('/change-password', requireCustomer, (req, res) => {
+  const ok = req.session.flashOk || null;
+  delete req.session.flashOk;
+  res.render('change-password', {
+    title: 'Change password',
+    user: req.session.user,
+    ok,
+  });
+});
 router.post('/change-password', requireCustomer, auth.postChangePassword);
 router.post(
   '/emp/change-password',

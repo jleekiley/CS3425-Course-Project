@@ -13,6 +13,7 @@
         <% if (typeof user !== 'undefined' && user) { %>
           <a href="/orders">Orders</a>
           <% if (user.role === 'employee') { %><a href="/emp">Employee</a><% } %>
+          <% if (user.role === 'customer') { %><a href="/change-password">Change password</a><% } %>
           <form class="inline" action="/logout" method="POST">
             <span class="welcome">Hi, <%= user.username %></span>
             <button class="small secondary" type="submit">Log out</button>

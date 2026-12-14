@@ -1,5 +1,11 @@
 <%- include('partials/header', { title: title }); -%>
 
+<% if (typeof error !== 'undefined' && error) { %>
+  <p class="msg error"><%= error %></p>
+<% } %>
+<% if (typeof ok !== 'undefined' && ok) { %>
+  <p class="msg ok"><%= ok %></p>
+<% } %>
 <form class="box" action="/login" method="POST">
   <label for="username">Username:</label>
   <input type="text" id="username" name="username" required>

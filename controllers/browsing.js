@@ -13,11 +13,14 @@ export async function getIndex(req, res, next) {
       WHERE p.is_discontinued = 0
       ORDER BY c.name, p.name`
     );
+    const flashOk = req.session.flashOk || null;
+    delete req.session.flashOk;
     res.render('index', {
       title: 'Store Home',
       user: req.session.user || null,
       categories,
       products,
+      flashOk,
     });
   } catch (err) {
     next(err);
@@ -39,10 +42,13 @@ export async function getCategory(req, res, next) {
        ORDER BY name`,
       [req.params.id]
     );
+    const flashOk = req.session.flashOk || null;
+    delete req.session.flashOk;
     res.render('category', {
       title: cats[0].name,
       user: req.session.user || null,
       category: cats[0],
+      flashOk,
       categories: await (async () => {
         const [rows] = await db.execute(
           'SELECT id, name FROM category ORDER BY name'

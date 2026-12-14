@@ -1,5 +1,8 @@
 <%- include('partials/header', { title: title }); -%>
 <h1>My Orders</h1>
+<% if (typeof flashOk !== 'undefined' && flashOk) { %>
+  <p class="msg ok"><%= flashOk %></p>
+<% } %>
 <% if (orders.length === 0) { %>
 <p class="hint">No orders yet. <a href="/">Start shopping</a></p>
 <% } else { %>

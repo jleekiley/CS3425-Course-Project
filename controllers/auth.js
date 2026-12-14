@@ -33,38 +33,54 @@ export async function postLogin(req, res, next) {
       return res.redirect(emps[0].pass_reset ? '/emp/change-password' : '/emp');
     }
 
-    res.status(401).send('Invalid username or password');
+    res
+      .status(401)
+      .render('login', { title: 'Login', error: 'Wrong username or password.' });
   } catch (err) {
     next(err);
   }
 }
 
 export async function postRegister(req, res, next) {
-  const { username, password, first_name, last_name, email, address } =
+  const { username, password, confirm_password, first_name, last_name, email, address } =
     req.body;
+  if (password !== confirm_password)
+    return res
+      .status(400)
+      .render('register', { title: 'Register', error: 'The two passwords do not match.' });
   try {
     await db.execute(
       'INSERT INTO customer (username, password_hash, first_name, last_name, email, address) VALUES (?,?,?,?,?,?)',
       [username, sha256(password), first_name, last_name, email, address]
     );
+    req.session.flashOk = 'Your account was created. Please log in.';
     res.redirect('/login');
   } catch (err) {
     if (err.code === 'ER_DUP_ENTRY')
-      return res.status(409).send('Username or email already exists');
+      return res
+        .status(409)
+        .render('register', { title: 'Register', error: 'That username or email is already taken.' });
     next(err);
   }
 }
 
 export async function postChangePassword(req, res, next) {
-  const { old_password, new_password } = req.body;
+  const { old_password, new_password, confirm_password } = req.body;
+  if (new_password !== confirm_password)
+    return res
+      .status(400)
+      .render('change-password', { title: 'Change password', user: req.session.user, error: 'The two passwords do not match.' });
   try {
     const [result] = await db.execute(
       'UPDATE customer SET password_hash = ? WHERE id = ? AND password_hash = ?',
       [sha256(new_password), req.session.user.id, sha256(old_password)]
     );
     if (result.affectedRows === 0)
-      return res.status(403).send('Old password is incorrect');
-    res.send("Password change. <a href='/'>Home</a>");
+      return res
+        .status(403)
+        .render('change-password', { title: 'Change password', user: req.session.user, error: 'Old password is incorrect.' });
+    req.session.flashOk = 'Your password was changed.';
+    res.redirect('/change-password');
   } catch (err) {
     next(err);
   }

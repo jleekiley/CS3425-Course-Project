@@ -13,15 +13,17 @@ export async function getCart(req, res, next) {
       [req.session.user.id]
     );
     const total = items.reduce((sum, i) => sum + Number(i.line_total), 0);
-    // consume one-shot flash message (e.g. checkout error), if any
     const flashError = req.session.flashError || null;
+    const flashOk = req.session.flashOk || null;
     delete req.session.flashError;
+    delete req.session.flashOk;
     res.render('cart', {
       title: 'Cart',
       user: req.session.user,
       items,
       total: total.toFixed(2),
       flashError,
+      flashOk,
     });
   } catch (err) {
     next(err);
@@ -34,7 +36,7 @@ export async function postCartAdd(req, res, next) {
   const qty = Math.max(1, parseInt(quantity, 10) || 1);
   try {
     const [rows] = await db.execute(
-      'SELECT id FROM product WHERE id = ? AND is_discontinued = 0',
+      'SELECT id, name FROM product WHERE id = ? AND is_discontinued = 0',
       [p_id]
     );
     if (rows.length === 0) return res.status(404).send('Product not found');
@@ -44,6 +46,7 @@ export async function postCartAdd(req, res, next) {
        ON DUPLICATE KEY UPDATE quantity = quantity + ?`,
       [req.session.user.id, p_id, qty, qty]
     );
+    req.session.flashOk = `Added ${qty} \u00d7 ${rows[0].name} to your cart.`;
     res.redirect('/cart');
   } catch (err) {
     next(err);
@@ -60,11 +63,13 @@ export async function postCartUpdate(req, res, next) {
         req.session.user.id,
         p_id,
       ]);
+      req.session.flashOk = 'The item was removed from your cart.';
     } else {
       await db.execute(
         'UPDATE cart_item SET quantity = ? WHERE c_id = ? AND p_id = ?',
         [qty, req.session.user.id, p_id]
       );
+      req.session.flashOk = 'The quantity was updated.';
     }
     res.redirect('/cart');
   } catch (err) {
@@ -79,6 +84,7 @@ export async function postCartRemove(req, res, next) {
       req.session.user.id,
       req.body.p_id,
     ]);
+    req.session.flashOk = 'The item was removed from your cart.';
     res.redirect('/cart');
   } catch (err) {
     next(err);
