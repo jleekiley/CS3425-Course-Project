@@ -12,9 +12,13 @@
           <button type="submit">remove</button>
         </form>
       </form>
-     
     </li>
   <% }); %>
 </ul>
 <p>total: $<%= total %></p>
+
+<form action="/checkout" method="POST">
+  <button type="submit">Check Out</button>
+</form>
+
 <%- include('partials/footer'); -%>
