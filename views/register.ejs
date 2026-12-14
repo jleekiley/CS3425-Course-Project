@@ -1,0 +1,20 @@
+<%- include('partials/header', { title: 'Register' }); -%>
+
+<h1>Create account</h1>
+<form action="/register" method="POST">
+  <label>Username: <input type="text" name="username" required /></label>
+  <br />
+  <label>Password: <input type="password" name="password" required /></label>
+  <br />
+  <label>First name: <input type="text" name="first_name" required /></label>
+  <br />
+  <label>Last name: <input type="text" name="last_name" required /></label>
+  <br />
+  <label>Email: <input type="email" name="email" required /></label>
+  <br />
+  <label>Address: <input type="text" name="address" required /></label>
+  <br />
+  <button type="submit">Register</button>
+</form>
+
+<%- include('partials/footer'); -%>

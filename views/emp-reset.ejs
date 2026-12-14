@@ -1,0 +1,9 @@
+<%- include('partials/header', { title: 'Set New Password' }); -%>
+<h1>First login — you must set a new password</h1>
+<form action="/emp/change-password" method="POST">
+  <label
+    >New password: <input type="password" name="new_password" required /></label
+  ><br />
+  <button type="submit">Set password</button>
+</form>
+<%- include('partials/footer'); -%>
