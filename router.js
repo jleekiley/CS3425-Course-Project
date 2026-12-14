@@ -4,6 +4,7 @@ import * as browsing from './controllers/browsing.js';
 import * as cart from './controllers/cart.js';
 import * as checkout from './controllers/checkout.js';
 import * as orders from './controllers/orders.js';
+import * as employee from './controllers/employee.js';
 import { requireCustomer, requireEmployee } from './middleware.js';
 
 const router = express.Router();
@@ -20,6 +21,10 @@ router.post('/checkout', requireCustomer, checkout.postCheckout);
 
 router.get('/orders', requireCustomer, orders.getOrders);
 router.get('/orders/:id', requireCustomer, orders.getOrderDetail);
+
+router.get('/emp', requireEmployee, employee.getEmpHome);
+router.post('/emp/update', requireEmployee, employee.postEmpUpdate);
+router.get('/emp/history', requireEmployee, employee.getHistory);
 
 // login and session use examples
 router.get('/login', (req, res) => {
