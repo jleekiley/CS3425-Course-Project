@@ -21,6 +21,7 @@ try {
     password: process.env.PASSWORD,
     connectionLimit: 3,
     waitForConnections: true,
+    multipleStatements: true,
   });
 } catch (err) {
   console.error('Unable to connect to the database.');
