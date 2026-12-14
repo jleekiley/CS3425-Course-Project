@@ -8,10 +8,19 @@ export async function getEmpHome(req, res, next) {
       JOIN category c ON c.id = p.cat_id
       ORDER BY p.name`
     );
+    const [history] = await db.execute(
+      `SELECT h.id, p.name AS product, h.action, h.old_price, h.new_price, h.old_stock, h.new_stock, e.username, h.date
+      FROM history h
+      JOIN product p ON p.id = h.p_id
+      LEFT JOIN employee e ON e.id = h.e_id
+      ORDER BY h.id DESC
+      LIMIT 50`
+    );
     res.render('emp-home', {
       title: 'Employee',
       user: req.session.user,
       products,
+      history,
     });
   } catch (err) {
     next(err);
@@ -57,22 +66,6 @@ export async function postEmpUpdate(req, res, next) {
       ]
     );
     res.redirect('/emp');
-  } catch (err) {
-    next(err);
-  }
-}
-
-export async function getHistory(req, res, next) {
-  try {
-    const [rows] = await db.execute(
-      `SELECT h.id, p.name AS product, h.action, h.old_price, h.new_price, h.old_stock, h.new_stock, e.username, h.date
-      FROM history h
-      JOIN product p ON p.id = h.p_id
-      LEFT JOIN employee e ON e.id = h.e_id
-      ORDER BY h.id DESC
-      LIMIT 50`
-    );
-    res.render('history', { title: 'History', user: req.session.user, rows });
   } catch (err) {
     next(err);
   }

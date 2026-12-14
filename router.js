@@ -24,7 +24,6 @@ router.get('/orders/:id', requireCustomer, orders.getOrderDetail);
 
 router.get('/emp', requireEmployee, employee.getEmpHome);
 router.post('/emp/update', requireEmployee, employee.postEmpUpdate);
-router.get('/emp/history', requireEmployee, employee.getHistory);
 
 // login and session use examples
 router.get('/login', (req, res) => {
