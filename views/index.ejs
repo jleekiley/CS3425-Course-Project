@@ -14,4 +14,14 @@
   <a href="/login">Log in example</a>
 <% } %>
 
+<h1>Categories</h1>
+<ul>
+  <% categories.forEach(function(c){%>
+    <li><a href="/category/<%= c.id %>"><%=c.name%></a></li>
+  <%});%>
+</ul>
+
+
+
+
 <%- include('partials/footer'); -%>
