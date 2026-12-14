@@ -8,7 +8,11 @@
         <input type="hidden" name="p_id" value="<%=i.p_id%>">
         <input type="number" id="quantity" name="quantity">
         <button type="submit">adjust quantity</button>
+        <form action="/cart/remove" method="POST">
+          <button type="submit">remove</button>
+        </form>
       </form>
+     
     </li>
   <% }); %>
 </ul>
