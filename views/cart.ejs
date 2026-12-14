@@ -5,7 +5,7 @@
     <li>
       <%= i.name %> - x<%= i.quantity %> - $<%= (i.price * i.quantity).toFixed(2) %>
       <form action="/cart/update" method="POST">
-        <input type="hidden" name="p_id" value="<%=i.id%>">
+        <input type="hidden" name="p_id" value="<%=i.p_id%>">
         <input type="number" id="quantity" name="quantity">
         <button type="submit">adjust quantity</button>
       </form>
