@@ -1,2 +1,52 @@
 import db from '../db.js';
-import { sha256 } from '../middleware.js';
+
+// GET /orders
+export async function getOrders(req, res, next) {
+  try {
+    const [orders] = await db.execute(
+      `SELECT o_id, date, status, total
+      FROM order_info
+      WHERE c_id = ?
+      ORDER BY o_id DESC`,
+      [req.session.user.id]
+    );
+    res.render('orders', {
+      title: 'My Orders',
+      user: req.session.user,
+      orders,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+// GET /orders/:id
+export async function getOrderDetail(req, res, next) {
+  try {
+    const [rows] = await db.execute(
+      `SELECT o_id, date, status, total
+       FROM order_info
+       WHERE o_id = ? AND c_id = ?`,
+      [req.params.id, req.session.user.id]
+    );
+    if (rows.length === 0) return res.status(404).send('Order not found');
+
+    const [items] = await db.execute(
+      `SELECT oi.p_id, p.name, oi.quantity, oi.price,
+              (oi.quantity * oi.price) AS line_total
+       FROM order_items oi
+       JOIN product p ON p.id = oi.p_id
+       WHERE oi.o_id = ?
+       ORDER BY p.name`,
+      [req.params.id]
+    );
+    res.render('order-detail', {
+      title: `Order #${rows[0].o_id}`,
+      user: req.session.user,
+      order: rows[0],
+      items,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
