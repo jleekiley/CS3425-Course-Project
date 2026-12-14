@@ -1,0 +1,31 @@
+<%- include('partials/header', { title: title }); -%>
+
+<h1>Products</h1>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Product</th>
+    <th>Category</th>
+    <th>Price</th>
+    <th>Stock</th>
+    <th>Threshold</th>
+    <th>Status</th>
+    <th></th>
+  </tr>
+  <% products.forEach(function(p) { %>
+  <tr>
+    <td><%= p.id %></td>
+    <td><%= p.name %></td>
+    <td><%= p.category_name %></td>
+    <td>$<%= p.price %></td>
+    <td><%= p.stock_quantity %></td>
+    <td><%= p.stock_threshold %></td>
+    <td><% if(!p.is_discontinued){ %>active<% } else { %>discontinued<% } %></td>
+    <td><a href="">History</a></td>
+  </tr>
+  <% }); %>
+</table>
+
+<h1>History</h1>
+
+<%- include('partials/footer'); -%>
